@@ -10,6 +10,40 @@ namespace App\Controller;
  */
 class UsersController extends AppController
 {
+    public function beforeFilter(\Cake\Event\EventInterface $event): void
+    {
+        parent::beforeFilter($event);
+        // Configure the login action to not require authentication, preventing
+        // the infinite redirect loop issue
+        $this->Authentication->allowUnauthenticated(['login', 'add']);
+    }
+    
+    public function login()
+{
+    $result = $this->Authentication->getResult();
+    // If the user is logged in send them away.
+    if ($result && $result->isValid()) {
+        $target = $this->Authentication->getLoginRedirect() ?? [
+            'controller' => 'Games',
+            'action' => 'index',
+        ];
+        return $this->redirect($target);
+    }
+    if ($this->request->is('post')) {
+        $this->Flash->error(__('Invalid username or password'));
+    }
+}
+     public function logout()
+    {
+        $result = $this->Authentication->getResult();
+        // If the user is logged in, log them out.
+        if ($result && $result->isValid()) {
+            $this->Authentication->logout();
+            return $this->redirect(['controller' => 'Users', 'action' => 'login']);
+        }
+    }
+    
+
     /**
      * Index method
      *

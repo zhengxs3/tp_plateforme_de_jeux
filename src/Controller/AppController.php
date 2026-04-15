@@ -43,10 +43,25 @@ class AppController extends Controller
 
         $this->loadComponent('Flash');
 
+        // Add this line to check authentication result and lock your site
+        $this->loadComponent('Authentication.Authentication');
+
+        $this->set(['auth' => $this->Authentication->getIdentity()]);
+
         /*
          * Enable the following component for recommended CakePHP form protection settings.
          * see https://book.cakephp.org/5/en/controllers/components/form-protection.html
          */
         //$this->loadComponent('FormProtection');
+
+    }
+
+    // in src/Controller/AppController.php
+    public function beforeFilter(\Cake\Event\EventInterface $event): void
+    {
+        parent::beforeFilter($event);
+        
+        // actions autorisées sur TOUS les controllers
+        $this->Authentication->allowUnauthenticated(['index']);
     }
 }
