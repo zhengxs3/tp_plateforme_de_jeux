@@ -44,14 +44,14 @@ class GamesTable extends Table
         parent::initialize($config);
 
         $this->setTable('games');
-        $this->setDisplayField('game_type');
         $this->setPrimaryKey('id');
 
         $this->addBehavior('Timestamp');
 
-        $this->hasMany('Boardgames', [
-            'foreignKey' => 'game_id',
+        $this->belongsTo('Boardgames', [
+            'foreignKey' => 'boardgame_id',
         ]);
+        
         $this->hasMany('MastermindSettings', [
             'foreignKey' => 'game_id',
         ]);
@@ -69,26 +69,15 @@ class GamesTable extends Table
     public function validationDefault(Validator $validator): Validator
     {
         $validator
-            ->integer('winner_user_id')
-            ->requirePresence('winner_user_id', 'create')
-            ->notEmptyString('winner_user_id');
-
-        $validator
-            ->scalar('game_type')
-            ->maxLength('game_type', 30)
-            ->requirePresence('game_type', 'create')
-            ->notEmptyString('game_type');
+            ->integer('boardgame_id')
+            ->requirePresence('boardgame_id', 'create')
+            ->notEmptyString('boardgame_id');
 
         $validator
             ->scalar('status')
             ->maxLength('status', 20)
             ->requirePresence('status', 'create')
             ->notEmptyString('status');
-
-        $validator
-            ->dateTime('ended')
-            ->requirePresence('ended', 'create')
-            ->notEmptyDateTime('ended');
 
         return $validator;
     }

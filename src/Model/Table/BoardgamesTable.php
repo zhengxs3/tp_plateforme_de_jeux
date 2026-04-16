@@ -44,15 +44,15 @@ class BoardgamesTable extends Table
         parent::initialize($config);
 
         $this->setTable('boardgames');
-        $this->setDisplayField('board_type');
+        $this->setDisplayField('name');
         $this->setPrimaryKey('id');
 
         $this->addBehavior('Timestamp');
 
-        $this->belongsTo('Games', [
-            'foreignKey' => 'game_id',
-            'joinType' => 'INNER',
+        $this->hasMany('Games', [
+            'foreignKey' => 'boardgame_id',
         ]);
+
         $this->hasMany('FillerSettings', [
             'foreignKey' => 'boardgame_id',
         ]);
@@ -70,29 +70,22 @@ class BoardgamesTable extends Table
     public function validationDefault(Validator $validator): Validator
     {
         $validator
-            ->integer('game_id')
-            ->notEmptyString('game_id');
+            ->scalar('name')
+            ->maxLength('name', 30)
+            ->requirePresence('name', 'create')
+            ->notEmptyString('name');
 
         $validator
             ->scalar('board_data')
-            ->requirePresence('board_data', 'create')
-            ->notEmptyString('board_data');
+            ->allowEmptyString('board_data');
 
         $validator
-            ->scalar('board_type')
-            ->maxLength('board_type', 20)
-            ->requirePresence('board_type', 'create')
-            ->notEmptyString('board_type');
+            ->integer('row_count')
+            ->allowEmptyString('row_count');
 
         $validator
-            ->integer('rows')
-            ->requirePresence('rows', 'create')
-            ->notEmptyString('rows');
-
-        $validator
-            ->integer('cols')
-            ->requirePresence('cols', 'create')
-            ->notEmptyString('cols');
+            ->integer('col_count')
+            ->allowEmptyString('col_count');
 
         return $validator;
     }
@@ -106,8 +99,6 @@ class BoardgamesTable extends Table
      */
     public function buildRules(RulesChecker $rules): RulesChecker
     {
-        $rules->add($rules->existsIn(['game_id'], 'Games'), ['errorField' => 'game_id']);
-
         return $rules;
     }
 }

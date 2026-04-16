@@ -12,12 +12,10 @@
             <thead>
                 <tr>
                     <th><?= $this->Paginator->sort('id') ?></th>
-                    <th><?= $this->Paginator->sort('winner_user_id') ?></th>
-                    <th><?= $this->Paginator->sort('game_type') ?></th>
+                    <th><?= $this->Paginator->sort('boardgame_id') ?></th>
                     <th><?= $this->Paginator->sort('status') ?></th>
                     <th><?= $this->Paginator->sort('created') ?></th>
                     <th><?= $this->Paginator->sort('modified') ?></th>
-                    <th><?= $this->Paginator->sort('ended') ?></th>
                     <th class="actions"><?= __('Actions') ?></th>
                 </tr>
             </thead>
@@ -25,12 +23,10 @@
                 <?php foreach ($games as $game): ?>
                 <tr>
                     <td><?= $this->Number->format($game->id) ?></td>
-                    <td><?= $this->Number->format($game->winner_user_id) ?></td>
-                    <td><?= h($game->game_type) ?></td>
+                    <td><?= $game->boardgame ? h($game->boardgame->name) : '' ?></td>
                     <td><?= h($game->status) ?></td>
                     <td><?= h($game->created) ?></td>
                     <td><?= h($game->modified) ?></td>
-                    <td><?= h($game->ended) ?></td>
                     <td class="actions">
                         <?= $this->Html->link(__('View'), ['action' => 'view', $game->id]) ?>
                         <?= $this->Html->link(__('Edit'), ['action' => 'edit', $game->id]) ?>

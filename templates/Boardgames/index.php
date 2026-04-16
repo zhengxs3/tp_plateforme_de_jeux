@@ -12,10 +12,10 @@
             <thead>
                 <tr>
                     <th><?= $this->Paginator->sort('id') ?></th>
-                    <th><?= $this->Paginator->sort('game_id') ?></th>
+                    <th><?= $this->Paginator->sort('name') ?></th>
                     <th><?= $this->Paginator->sort('board_type') ?></th>
-                    <th><?= $this->Paginator->sort('rows') ?></th>
-                    <th><?= $this->Paginator->sort('cols') ?></th>
+                    <th><?= $this->Paginator->sort('row_count') ?></th>
+                    <th><?= $this->Paginator->sort('col_count') ?></th>
                     <th><?= $this->Paginator->sort('created') ?></th>
                     <th><?= $this->Paginator->sort('modified') ?></th>
                     <th class="actions"><?= __('Actions') ?></th>
@@ -25,10 +25,10 @@
                 <?php foreach ($boardgames as $boardgame): ?>
                 <tr>
                     <td><?= $this->Number->format($boardgame->id) ?></td>
-                    <td><?= $boardgame->hasValue('game') ? $this->Html->link($boardgame->game->game_type, ['controller' => 'Games', 'action' => 'view', $boardgame->game->id]) : '' ?></td>
+                    <td><?= h($boardgame->name) ?></td>
                     <td><?= h($boardgame->board_type) ?></td>
-                    <td><?= $this->Number->format($boardgame->rows) ?></td>
-                    <td><?= $this->Number->format($boardgame->cols) ?></td>
+                    <td><?= $this->Number->format($boardgame->row_count) ?></td>
+                    <td><?= $this->Number->format($boardgame->col_count) ?></td>
                     <td><?= h($boardgame->created) ?></td>
                     <td><?= h($boardgame->modified) ?></td>
                     <td class="actions">

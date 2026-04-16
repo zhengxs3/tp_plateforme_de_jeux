@@ -1,0 +1,89 @@
+h1
+  margin-bottom: 10px
+  text-align: center
+
+#info
+  margin-bottom: 10px
+  font-size: 18px
+  font-weight: bold
+  text-align: center
+
+#turn-info
+  margin-bottom: 15px
+  font-size: 17px
+  font-weight: bold
+  text-align: center
+
+.filler-board
+  display: grid
+  grid-template-columns: repeat(8, 50px)
+  grid-template-rows: repeat(8, 50px)
+  gap: 2px
+  justify-content: center
+  margin: 20px auto
+
+.cell
+  width: 50px
+  height: 50px
+  border-radius: 6px
+  box-sizing: border-box
+  border: 2px solid transparent
+  transition: 0.2s
+
+  &.owned-p1
+    border: 3px solid #000
+
+  &.owned-p2
+    border: 3px dashed #000
+
+.color-0
+  background: #e74c3c
+
+.color-1
+  background: #3498db
+
+.color-2
+  background: #2ecc71
+
+.color-3
+  background: #f1c40f
+
+.color-4
+  background: #9b59b6
+
+.color-5
+  background: #e67e22
+
+.filler-controls
+  margin-top: 20px
+  text-align: center
+
+.color-btn
+  width: 45px
+  height: 45px
+  border: none
+  margin: 5px
+  border-radius: 50%
+  cursor: pointer
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2)
+
+  &:disabled
+    opacity: 0.4
+    cursor: not-allowed
+
+#restartBtn
+  display: block
+  margin: 20px auto 0
+  border: none
+  border-radius: 8px
+  background: #222
+  color: white
+  cursor: pointer
+  font-size: 16px
+
+#message
+  margin-top: 15px
+  font-size: 18px
+  color: #222
+  font-weight: bold
+  text-align: center

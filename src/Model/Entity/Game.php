@@ -32,12 +32,10 @@ class Game extends Entity
      * @var array<string, bool>
      */
     protected array $_accessible = [
-        'winner_user_id' => true,
-        'game_type' => true,
+        'boardgame_id' => true,
         'status' => true,
         'created' => true,
         'modified' => true,
-        'ended' => true,
         'boardgames' => true,
         'mastermind_settings' => true,
         'users_in_games' => true,

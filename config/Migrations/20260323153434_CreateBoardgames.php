@@ -16,29 +16,23 @@ class CreateBoardgames extends BaseMigration
     public function change(): void
     {
         $table = $this->table('boardgames');
-        $table->addColumn('game_id', 'integer', [
+
+        $table->addColumn('name', 'string', [
             'default' => null,
-            'limit' => 11,
+            'limit' => 30,
             'null' => false,
         ]);
         $table->addColumn('board_data', 'text', [
             'default' => null,
-            'null' => false,
+            'null' => true,
         ]);
-        $table->addColumn('board_type', 'string', [
+        $table->addColumn('row_count', 'integer', [
             'default' => null,
-            'limit' => 20,
-            'null' => false,
+            'null' => true,
         ]);
-        $table->addColumn('rows', 'integer', [
+        $table->addColumn('col_count', 'integer', [
             'default' => null,
-            'limit' => 11,
-            'null' => false,
-        ]);
-        $table->addColumn('cols', 'integer', [
-            'default' => null,
-            'limit' => 11,
-            'null' => false,
+            'null' => true,
         ]);
         $table->addColumn('created', 'datetime', [
             'default' => null,

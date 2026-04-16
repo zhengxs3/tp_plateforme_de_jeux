@@ -17,8 +17,7 @@ class BoardgamesController extends AppController
      */
     public function index()
     {
-        $query = $this->Boardgames->find()
-            ->contain(['Games']);
+        $query = $this->Boardgames->find();
         $boardgames = $this->paginate($query);
 
         $this->set(compact('boardgames'));
@@ -33,7 +32,7 @@ class BoardgamesController extends AppController
      */
     public function view($id = null)
     {
-        $boardgame = $this->Boardgames->get($id, contain: ['Games', 'FillerSettings', 'LabyrintheSettings']);
+        $boardgame = $this->Boardgames->get($id, contain: ['FillerSettings', 'LabyrintheSettings']);
         $this->set(compact('boardgame'));
     }
 
@@ -54,8 +53,7 @@ class BoardgamesController extends AppController
             }
             $this->Flash->error(__('The boardgame could not be saved. Please, try again.'));
         }
-        $games = $this->Boardgames->Games->find('list', limit: 200)->all();
-        $this->set(compact('boardgame', 'games'));
+        $this->set(compact('boardgame'));
     }
 
     /**
@@ -77,8 +75,7 @@ class BoardgamesController extends AppController
             }
             $this->Flash->error(__('The boardgame could not be saved. Please, try again.'));
         }
-        $games = $this->Boardgames->Games->find('list', limit: 200)->all();
-        $this->set(compact('boardgame', 'games'));
+        $this->set(compact('boardgame'));
     }
 
     /**

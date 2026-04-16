@@ -12,6 +12,8 @@ class GamesController extends AppController
 {
     public function platform()
     {
+        $boardgames = $this->fetchTable('Boardgames')->find()->all();
+        $this->set(compact('boardgames'));
     }
 
     public function mastermind()
@@ -36,7 +38,8 @@ class GamesController extends AppController
      */
     public function index()
     {
-        $query = $this->Games->find();
+        $query = $this->Games->find()
+            ->contain(['Boardgames']);
         $games = $this->paginate($query);
 
         $this->set(compact('games'));
@@ -72,7 +75,8 @@ class GamesController extends AppController
             }
             $this->Flash->error(__('The game could not be saved. Please, try again.'));
         }
-        $this->set(compact('game'));
+        $boardgames = $this->Games->Boardgames->find('list', limit: 200)->all();
+        $this->set(compact('game', 'boardgames'));
     }
 
     /**

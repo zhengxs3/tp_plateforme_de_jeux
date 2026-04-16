@@ -33,11 +33,10 @@ class Boardgame extends Entity
      * @var array<string, bool>
      */
     protected array $_accessible = [
-        'game_id' => true,
+        'name' => true,
         'board_data' => true,
-        'board_type' => true,
-        'rows' => true,
-        'cols' => true,
+        'row_count' => true,
+        'col_count' => true,
         'created' => true,
         'modified' => true,
         'game' => true,

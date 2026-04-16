@@ -16,33 +16,25 @@ class CreateGames extends BaseMigration
     public function change(): void
     {
         $table = $this->table('games');
-        $table->addColumn('winner_user_id', 'integer', [
+
+        $table->addColumn('boardgame_id', 'integer', [
             'default' => null,
-            'limit' => 11,
-            'null' => false,
+            'null' => true,
         ]);
-        $table->addColumn('game_type', 'string', [
-            'default' => null,
-            'limit' => 30,
-            'null' => false,
-        ]);
+
         $table->addColumn('status', 'string', [
-            'default' => null,
             'limit' => 20,
             'null' => false,
         ]);
+
         $table->addColumn('created', 'datetime', [
-            'default' => null,
             'null' => false,
         ]);
+
         $table->addColumn('modified', 'datetime', [
-            'default' => null,
             'null' => false,
         ]);
-        $table->addColumn('ended', 'datetime', [
-            'default' => null,
-            'null' => false,
-        ]);
+
         $table->create();
     }
 }

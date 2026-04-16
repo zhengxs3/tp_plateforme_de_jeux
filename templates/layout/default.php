@@ -42,6 +42,7 @@ $cakeDescription = 'CakePHP: the rapid development php framework';
         <div class="top-nav-links">
             <?= $this->Html->link('Games', ['controller' => 'Games', 'action' => 'platform']) ?>
             <?= $this->Html->link('Games_won', ['controller' => 'Games', 'action' => 'index']) ?>
+            <?= $this->Html->link('Boardgames', ['controller' => 'Boardgames', 'action' => 'index']) ?>
             
             <?php if (!empty($auth)) : ?>
                 [<?= $this->Html->link('logout', ['controller' => 'Users', 'action' => 'logout']) ?>]
