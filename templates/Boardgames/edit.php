@@ -23,11 +23,10 @@
             <fieldset>
                 <legend><?= __('Edit Boardgame') ?></legend>
                 <?php
-                    echo $this->Form->control('game_id', ['options' => $games]);
+                    echo $this->Form->control('name');
                     echo $this->Form->control('board_data');
-                    echo $this->Form->control('board_type');
-                    echo $this->Form->control('rows');
-                    echo $this->Form->control('cols');
+                    echo $this->Form->control('row_count');
+                    echo $this->Form->control('col_count');
                 ?>
             </fieldset>
             <?= $this->Form->button(__('Submit')) ?>

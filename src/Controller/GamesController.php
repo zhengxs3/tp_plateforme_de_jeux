@@ -75,7 +75,10 @@ class GamesController extends AppController
             }
             $this->Flash->error(__('The game could not be saved. Please, try again.'));
         }
-        $boardgames = $this->Games->Boardgames->find('list', limit: 200)->all();
+        $boardgames = $this->Games->Boardgames->find('list', [
+            'keyField' => 'id',
+            'valueField' => 'name'
+        ])->all();
         $this->set(compact('game', 'boardgames'));
     }
 
@@ -98,7 +101,11 @@ class GamesController extends AppController
             }
             $this->Flash->error(__('The game could not be saved. Please, try again.'));
         }
-        $this->set(compact('game'));
+        $boardgames = $this->Games->Boardgames->find('list', [
+            'keyField' => 'id',
+            'valueField' => 'name'
+        ])->all();
+        $this->set(compact('game', 'boardgames'));
     }
 
     /**

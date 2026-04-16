@@ -22,10 +22,8 @@
             <fieldset>
                 <legend><?= __('Edit Game') ?></legend>
                 <?php
-                    echo $this->Form->control('winner_user_id');
-                    echo $this->Form->control('game_type');
+                    echo $this->Form->control('boardgame_id', ['options' => $boardgames]);
                     echo $this->Form->control('status');
-                    echo $this->Form->control('ended');
                 ?>
             </fieldset>
             <?= $this->Form->button(__('Submit')) ?>

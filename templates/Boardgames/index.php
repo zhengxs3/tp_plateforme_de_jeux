@@ -13,7 +13,7 @@
                 <tr>
                     <th><?= $this->Paginator->sort('id') ?></th>
                     <th><?= $this->Paginator->sort('name') ?></th>
-                    <th><?= $this->Paginator->sort('board_type') ?></th>
+                    <th><?= $this->Paginator->sort('board_data') ?></th>
                     <th><?= $this->Paginator->sort('row_count') ?></th>
                     <th><?= $this->Paginator->sort('col_count') ?></th>
                     <th><?= $this->Paginator->sort('created') ?></th>
@@ -26,7 +26,7 @@
                 <tr>
                     <td><?= $this->Number->format($boardgame->id) ?></td>
                     <td><?= h($boardgame->name) ?></td>
-                    <td><?= h($boardgame->board_type) ?></td>
+                    <td><?= h($boardgame->board_data) ?></td>
                     <td><?= $this->Number->format($boardgame->row_count) ?></td>
                     <td><?= $this->Number->format($boardgame->col_count) ?></td>
                     <td><?= h($boardgame->created) ?></td>
