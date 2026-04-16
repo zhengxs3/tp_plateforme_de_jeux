@@ -1,0 +1,87 @@
+h1
+  text-align: center
+
+.score-line
+  display: flex
+  justify-content: flex-end
+  margin-bottom: 20px
+
+.square-2
+  margin-top: auto
+  border-radius: 20px
+  padding: 20px
+  box-sizing: border-box
+
+.circle-1
+  background: var(--gris)
+  border-radius: 50%
+  width: 30px
+  height: 30px
+  border: 1px solid #cfcfcf
+
+.circle-2
+  background: var(--gris)
+  border-radius: 50%
+  width: 60px
+  height: 60px
+
+.row-circles
+  display: flex
+  justify-content: center
+  align-items: center
+  gap: 10px
+  background-color: var(--white)
+  padding: 10px
+  border-radius: 10px
+
+.result-row
+  margin-bottom: 12px
+
+#result
+  display: flex
+  flex-direction: column
+  gap: 12px
+  margin: 20px 0
+
+.guess-slot
+  cursor: pointer
+  background: var(--gris)
+
+.guess-result
+  cursor: default
+
+.color-choice
+  cursor: pointer
+  transition: transform 0.2s ease
+
+.color-choice:hover
+  transform: scale(1.05)
+
+.palette-row
+  flex-wrap: wrap
+
+.guess-row
+  display: flex
+  align-items: center
+
+.hidden
+  display: none
+
+.flex
+  display: flex
+
+.text-center
+  text-align: center
+
+#validate-btn,
+#start-btn
+  border: none
+  border-radius: 8px
+  background: #d93b43
+  color: white
+  font-weight: bold
+  cursor: pointer
+
+#validate-btn:disabled
+  opacity: 0.6
+  cursor: not-allowed

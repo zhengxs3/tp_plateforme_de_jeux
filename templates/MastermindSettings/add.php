@@ -18,7 +18,6 @@
             <fieldset>
                 <legend><?= __('Add Mastermind Setting') ?></legend>
                 <?php
-                    echo $this->Form->control('game_id', ['options' => $games]);
                     echo $this->Form->control('combination');
                     echo $this->Form->control('steps');
                 ?>

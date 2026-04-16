@@ -19,21 +19,22 @@ class UsersController extends AppController
     }
     
     public function login()
-{
-    $result = $this->Authentication->getResult();
-    // If the user is logged in send them away.
-    if ($result && $result->isValid()) {
-        $target = $this->Authentication->getLoginRedirect() ?? [
-            'controller' => 'Games',
-            'action' => 'index',
-        ];
-        return $this->redirect($target);
+    {
+        $result = $this->Authentication->getResult();
+        // If the user is logged in send them away.
+        if ($result && $result->isValid()) {
+            $target = $this->Authentication->getLoginRedirect() ?? [
+                'controller' => 'Games',
+                'action' => 'platform',
+            ];
+            return $this->redirect($target);
+        }
+        if ($this->request->is('post')) {
+            $this->Flash->error(__('Invalid username or password'));
+        }
     }
-    if ($this->request->is('post')) {
-        $this->Flash->error(__('Invalid username or password'));
-    }
-}
-     public function logout()
+
+    public function logout()
     {
         $result = $this->Authentication->getResult();
         // If the user is logged in, log them out.

@@ -42,21 +42,40 @@ class MastermindSettingsController extends AppController
      *
      * @return \Cake\Http\Response|null|void Redirects on successful add, renders view otherwise.
      */
-    public function add()
-    {
-        $mastermindSetting = $this->MastermindSettings->newEmptyEntity();
-        if ($this->request->is('post')) {
-            $mastermindSetting = $this->MastermindSettings->patchEntity($mastermindSetting, $this->request->getData());
-            if ($this->MastermindSettings->save($mastermindSetting)) {
-                $this->Flash->success(__('The mastermind setting has been saved.'));
+public function add()
+{
+    $mastermindSetting = $this->MastermindSettings->newEmptyEntity();
 
-                return $this->redirect(['action' => 'index']);
-            }
-            $this->Flash->error(__('The mastermind setting could not be saved. Please, try again.'));
+    $user = $this->request->getAttribute('identity')->getOriginalData();
+    $userId = $user->id;
+
+    $usersInGamesTable = $this->fetchTable('UsersInGames');
+
+    $userGame = $usersInGamesTable->find()
+        ->where(['user_id' => $userId])
+        ->first();
+
+    if ($this->request->is('post')) {
+        $mastermindSetting = $this->MastermindSettings->patchEntity(
+            $mastermindSetting,
+            $this->request->getData()
+        );
+
+        if ($userGame) {
+            $mastermindSetting->game_id = $userGame->game_id;
         }
-        $games = $this->MastermindSettings->Games->find('list', limit: 200)->all();
-        $this->set(compact('mastermindSetting', 'games'));
+
+        if ($this->MastermindSettings->save($mastermindSetting)) {
+            $this->Flash->success(__('The mastermind setting has been saved.'));
+            return $this->redirect(['action' => 'index']);
+        }
+
+        $this->Flash->error(__('The mastermind setting could not be saved. Please, try again.'));
     }
+
+    $games = $this->MastermindSettings->Games->find('list', limit: 200)->all();
+    $this->set(compact('mastermindSetting', 'games'));
+}
 
     /**
      * Edit method

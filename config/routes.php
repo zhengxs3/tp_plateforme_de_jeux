@@ -55,7 +55,14 @@ return function (RouteBuilder $routes): void {
          * its action called 'display', and we pass a param to select the view file
          * to use (in this case, templates/Pages/home.php)...
          */
-        $builder->connect('/', ['controller' => 'Games', 'action' => 'index']);
+        
+        $builder->connect('/', ['controller' => 'Games', 'action' => 'platform']);
+
+        $builder->connect('/games', ['controller' => 'Games', 'action' => 'index']);
+    $builder->connect('/games/platform', ['controller' => 'Games', 'action' => 'platform']);
+    $builder->connect('/games/mastermind', ['controller' => 'Games', 'action' => 'mastermind']);
+    $builder->connect('/games/filler', ['controller' => 'Games', 'action' => 'filler']);
+    $builder->connect('/games/labyrinthe', ['controller' => 'Games', 'action' => 'labyrinthe']);
 
         /*
          * ...and connect the rest of 'Pages' controller's URLs.

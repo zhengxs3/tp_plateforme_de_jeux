@@ -10,6 +10,25 @@ namespace App\Controller;
  */
 class GamesController extends AppController
 {
+    public function platform()
+    {
+    }
+
+    public function mastermind()
+    {
+    }
+
+    public function filler()
+    {
+    }
+
+    public function labyrinthe()
+    {
+    }
+
+
+
+
     /**
      * Index method
      *

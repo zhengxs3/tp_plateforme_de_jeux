@@ -27,7 +27,7 @@ $cakeDescription = 'CakePHP: the rapid development php framework';
     </title>
     <?= $this->Html->meta('icon') ?>
 
-    <?= $this->Html->css(['normalize.min', 'milligram.min', 'fonts', 'cake']) ?>
+    <?= $this->Html->css(['normalize.min', 'milligram.min', 'fonts', 'cake', 'main']) ?>
 
     <?= $this->fetch('meta') ?>
     <?= $this->fetch('css') ?>
@@ -36,9 +36,13 @@ $cakeDescription = 'CakePHP: the rapid development php framework';
 <body>
     <nav class="top-nav">
         <div class="top-nav-title">
-            <a href="<?= $this->Url->build('/') ?>"><span>Cake</span>PHP</a>
+            <a href="<?= $this->Url->build('/') ?>">Plateforme de jeux</a>
         </div>
+        
         <div class="top-nav-links">
+            <?= $this->Html->link('Games', ['controller' => 'Games', 'action' => 'platform']) ?>
+            <?= $this->Html->link('Games_won', ['controller' => 'Games', 'action' => 'index']) ?>
+            
             <?php if (!empty($auth)) : ?>
                 [<?= $this->Html->link('logout', ['controller' => 'Users', 'action' => 'logout']) ?>]
             <?php else : ?>

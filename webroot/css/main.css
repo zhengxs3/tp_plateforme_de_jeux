@@ -1,0 +1,195 @@
+:root {
+  --colortitre: #2B9CFF;
+  --rose: #FBEBF6;
+  --blue: #2B9CFF;
+  --green: #38FF19;
+  --gris: #D9D9D9;
+  --white: #ffffffdc;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #ddd0f5;
+}
+
+.games-container {
+  display: flex;
+  gap: 40px;
+  padding: 20px;
+  background-color: #ddd0f5;
+  flex-wrap: wrap;
+}
+
+.game-card {
+  width: 160px;
+  text-decoration: none;
+  text-align: center;
+  color: black;
+}
+
+.game-box {
+  height: 120px;
+  background-color: #f3e8f1;
+  border-radius: 10px 10px 0 0;
+}
+
+.game-card span {
+  display: block;
+  background-color: #a8f0d3;
+  padding: 12px;
+  border-radius: 0 0 10px 10px;
+  font-weight: bold;
+}
+
+h1 {
+  text-align: center;
+}
+
+.score-line {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.square-2 {
+  margin-top: auto;
+  border-radius: 20px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.circle-1 {
+  background: var(--gris);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #cfcfcf;
+}
+
+.circle-2 {
+  background: var(--gris);
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+}
+
+.row-circles {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--white);
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.result-row {
+  margin-bottom: 12px;
+}
+
+#result {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.guess-slot {
+  cursor: pointer;
+  background: var(--gris);
+}
+
+.guess-result {
+  cursor: default;
+}
+
+.color-choice {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.color-choice:hover {
+  transform: scale(1.05);
+}
+
+.palette-row {
+  flex-wrap: wrap;
+}
+
+.guess-row {
+  display: flex;
+  align-items: center;
+}
+
+.hidden {
+  display: none;
+}
+
+.flex {
+  display: flex;
+}
+
+.text-center {
+  text-align: center;
+}
+
+#validate-btn,
+#start-btn {
+  border: none;
+  border-radius: 8px;
+  background: #d93b43;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#validate-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+body {
+  background-color: #ddd0f5;
+  margin: 0;
+  min-height: 100vh;
+}
+
+.top-nav {
+  background-color: #B0FFE2;
+}
+
+.top-nav-title a {
+  color: var(--blue);
+}
+
+.padding-10 {
+  padding: 10px;
+}
+
+.padding-r-10 {
+  padding-right: 10px;
+}
+
+.padding-l-50 {
+  padding-left: 50px;
+}
+
+.padding-b-10 {
+  padding-bottom: 10px;
+}
+
+.card-page {
+  background: var(--rose);
+  border-radius: 30px;
+  width: 100%;
+  max-width: 900px;
+  min-height: calc(100vh - 120px);
+  margin: 0 auto;
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+/*# sourceMappingURL=main.css.map */
