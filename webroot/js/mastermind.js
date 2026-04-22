@@ -30,11 +30,38 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // 5. Démarrer le jeu
-    startBtn.addEventListener('click', function () {
+startBtn.addEventListener('click', function () {
+    const csrfToken = document
+        .querySelector('meta[name="csrfToken"]')
+        ?.getAttribute('content');
+
+    const boardgameId = document.getElementById('boardgame-id').value;
+
+    fetch('/coursPHP2026/TP_plateforme_de_jeux/games/add?boardgame_id=' + boardgameId, {
+        method: 'POST',
+        headers: {
+            'X-CSRF-Token': csrfToken,
+            'Accept': 'application/json'
+        }
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Échec de la requête : ' + response.status);
+        }
+        return response.json();
+    })
+    .then(data => {
+        console.log('Réponse serveur :', data);
+
+        if (!data.success) {
+            throw new Error(data.message || 'Erreur lors de la création de la partie.');
+        }
+
+        console.log('Partie créée avec succès');
+
         gameStarted = true;
         startArea.classList.add('hidden');
 
-        // Générer le code après le clic
         secretCode = generateSecretCode();
         console.log('Code secret :', secretCode);
 
@@ -43,7 +70,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
         resetGuessRow();
         resultRowContainer.innerHTML = '';
+    })
+    .catch(error => {
+        console.error('Erreur :', error);
     });
+});
 
     // Sélection de la couleur
     palette.forEach(circle => {

@@ -18,16 +18,21 @@ class GamesController extends AppController
 
     public function mastermind()
     {
+        $boardgame_id = $this->request->getQuery('boardgame_id');
+        $this->set(compact('boardgame_id'));
     }
 
     public function filler()
     {
+        $boardgame_id = $this->request->getQuery('boardgame_id');
+        $this->set(compact('boardgame_id'));
     }
 
     public function labyrinthe()
     {
+        $boardgame_id = $this->request->getQuery('boardgame_id');
+        $this->set(compact('boardgame_id'));
     }
-
 
 
 
@@ -63,24 +68,78 @@ class GamesController extends AppController
      *
      * @return \Cake\Http\Response|null|void Redirects on successful add, renders view otherwise.
      */
-    public function add()
-    {
-        $game = $this->Games->newEmptyEntity();
-        if ($this->request->is('post')) {
-            $game = $this->Games->patchEntity($game, $this->request->getData());
-            if ($this->Games->save($game)) {
-                $this->Flash->success(__('The game has been saved.'));
 
-                return $this->redirect(['action' => 'index']);
-            }
-            $this->Flash->error(__('The game could not be saved. Please, try again.'));
-        }
-        $boardgames = $this->Games->Boardgames->find('list', [
-            'keyField' => 'id',
-            'valueField' => 'name'
-        ])->all();
-        $this->set(compact('game', 'boardgames'));
+    public function add()
+{
+    $this->request->allowMethod(['post']);
+    $this->autoRender = false;
+
+    $boardgameId = $this->request->getQuery('boardgame_id');
+
+    // Si l'utilisateur connecté existe, on prend son id
+    // sinon on met 1 temporairement pour les tests
+    $user = $this->request->getAttribute('identity');
+    $userId = $user ? $user->id : 1;
+
+    if (empty($boardgameId)) {
+        return $this->response
+            ->withType('application/json')
+            ->withStringBody(json_encode([
+                'success' => false,
+                'message' => 'boardgame_id manquant.'
+            ]));
     }
+
+    $connection = $this->Games->getConnection();
+
+    try {
+        $result = $connection->transactional(function () use ($boardgameId, $userId) {
+            // 1. création de la partie
+            $game = $this->Games->newEmptyEntity();
+            $game->boardgame_id = $boardgameId;
+            $game->status = 'started';
+
+            if (!$this->Games->save($game)) {
+                throw new \Exception('Échec de la création de la partie.');
+            }
+
+            // 2. création du lien utilisateur / partie
+            $usersInGamesTable = $this->fetchTable('UsersInGames');
+
+            $usersInGame = $usersInGamesTable->newEmptyEntity();
+            $usersInGame->user_id = $userId;
+            $usersInGame->game_id = $game->id;
+            $usersInGame->final_score = null;
+            $usersInGame->chrono = null;
+
+            if (!$usersInGamesTable->save($usersInGame)) {
+                throw new \Exception('Échec de la création du lien utilisateur-partie.');
+            }
+
+            return [
+                'game_id' => $game->id,
+                'users_in_game_id' => $usersInGame->id
+            ];
+        });
+
+        return $this->response
+            ->withType('application/json')
+            ->withStringBody(json_encode([
+                'success' => true,
+                'message' => 'Partie démarrée avec succès.',
+                'game_id' => $result['game_id'],
+                'users_in_game_id' => $result['users_in_game_id']
+            ]));
+    } catch (\Exception $e) {
+        return $this->response
+            ->withType('application/json')
+            ->withStringBody(json_encode([
+                'success' => false,
+                'message' => $e->getMessage()
+            ]));
+    }
+}
+
 
     /**
      * Edit method

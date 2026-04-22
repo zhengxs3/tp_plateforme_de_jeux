@@ -8,6 +8,7 @@ for ($i = 0; $i < 4; $i++) {
 ?>
 
 <?= $this->Html->script('mastermind') ?>
+<input type="hidden" id="boardgame-id" value="<?= h($boardgame_id) ?>">
 
 <div class="padding-10">
     <div class="card-page">
